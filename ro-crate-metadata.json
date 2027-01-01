@@ -1,0 +1,317 @@
+{
+ "@context": "https://w3id.org/ro/crate/1.1/context",
+ "@graph": [
+  {
+   "@id": "ro-crate-metadata.json",
+   "@type": "CreativeWork",
+   "conformsTo": {
+    "@id": "https://w3id.org/ro/crate/1.1"
+   },
+   "about": {
+    "@id": "./"
+   }
+  },
+  {
+   "@id": "./",
+   "@type": "Dataset",
+   "name": "Reasoning record: physics-checks pilot",
+   "description": "Sample reasoning record for the pilot's own runs, drafted after the Workflow Run RO-Crate profiles. It links each result to the code that made it, the inputs that were assumed, the checks that ran, the AI assistance used and who approved.",
+   "license": {
+    "@id": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "conformsTo": [
+    {
+     "@id": "https://w3id.org/ro/wfrun/process/0.5"
+    }
+   ],
+   "hasPart": [
+    {
+     "@id": "codes.py"
+    },
+    {
+     "@id": "run_pilot.py"
+    },
+    {
+     "@id": "assumption_demo.py"
+    },
+    {
+     "@id": "results.json"
+    },
+    {
+     "@id": "assumption_demo.json"
+    },
+    {
+     "@id": "cases/pilot_cases.csv"
+    },
+    {
+     "@id": "cases/data_dictionary.csv"
+    },
+    {
+     "@id": "cases/summary.json"
+    }
+   ],
+   "mentions": [
+    {
+     "@id": "#run-pilot"
+    },
+    {
+     "@id": "#run-assumption"
+    },
+    {
+     "@id": "#run-cases"
+    }
+   ]
+  },
+  {
+   "@id": "https://w3id.org/ro/wfrun/process/0.5",
+   "@type": "CreativeWork",
+   "name": "Process Run Crate",
+   "version": "0.5"
+  },
+  {
+   "@id": "#ai-assistance",
+   "@type": "PropertyValue",
+   "name": "AI assistance",
+   "value": "An AI assistant wrote all pilot code and both test suites at the lead's request. Model and version: [fill in]. The lead reviews and approves before publication.",
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "intent",
+     "value": "Test whether checks written from the physics catch planted physics bugs that generic tests miss; demonstrate an assumption check."
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "linesWritten",
+     "value": "All lines in codes.py, run_pilot.py, assumption_demo.py and make_record_and_cases.py"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "reasoningOutline",
+     "value": "Three small codes with known exact answers or conservation laws; eight realistic bugs each; generic suite modelled on typical assistant-written tests; physics suite from limits, conservation, symmetry, convergence and a published value; one generic tolerance loosened once after a false alarm on correct code, disclosed in RESULTS.md."
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "approvedBy",
+     "value": "[Dr. Srinath Ranya, date]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "redaction",
+     "value": "None needed: no personal data or secrets in the pilot"
+    }
+   ]
+  },
+  {
+   "@id": "#assumed-inputs",
+   "@type": "PropertyValue",
+   "name": "Assumed inputs",
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "D",
+     "description": "Lithium diffusion coefficient",
+     "value": "1e-14 m2/s",
+     "valueReference": "assumed",
+     "measurementTechnique": "Swept 1e-16 to 1e-13 m2/s; conclusion 'at 1C, at least 90% of theoretical capacity' gives: cannot tell: conclusion depends on the assumed D"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "R",
+     "description": "Particle radius",
+     "value": "5e-6 m",
+     "valueReference": "assumed",
+     "measurementTechnique": "Not swept in the pilot"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "c_max",
+     "description": "Maximum lithium concentration",
+     "value": "22806 mol/m3",
+     "valueReference": "assumed (typical LFP value)",
+     "measurementTechnique": "Not swept in the pilot"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "M",
+     "description": "Molar mass of LiFePO4",
+     "value": "157.82 g/mol",
+     "valueReference": "sourced (formula weight)",
+     "measurementTechnique": "Checked against the published theoretical capacity, 170 mAh/g"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "alpha",
+     "description": "Diffusivity in the heat solver",
+     "value": "1.0 (dimensionless)",
+     "valueReference": "chosen for the test problem",
+     "measurementTechnique": "Exact solution known for any value"
+    }
+   ]
+  },
+  {
+   "@id": "#run-pilot",
+   "@type": "CreateAction",
+   "name": "Run generic and physics suites on correct and buggy codes",
+   "instrument": {
+    "@id": "run_pilot.py"
+   },
+   "object": [
+    {
+     "@id": "codes.py"
+    }
+   ],
+   "result": [
+    {
+     "@id": "results.json"
+    }
+   ],
+   "description": "Generic suite caught 7 of 24 bugs; physics suite caught 23; no false alarms on correct codes.",
+   "additionalProperty": [
+    {
+     "@id": "#ai-assistance"
+    },
+    {
+     "@id": "#assumed-inputs"
+    }
+   ]
+  },
+  {
+   "@id": "#run-assumption",
+   "@type": "CreateAction",
+   "name": "Sweep the assumed diffusion coefficient",
+   "instrument": {
+    "@id": "assumption_demo.py"
+   },
+   "object": [
+    {
+     "@id": "codes.py"
+    }
+   ],
+   "result": [
+    {
+     "@id": "assumption_demo.json"
+    }
+   ],
+   "description": "Verdict: cannot tell: conclusion depends on the assumed D",
+   "additionalProperty": [
+    {
+     "@id": "#ai-assistance"
+    },
+    {
+     "@id": "#assumed-inputs"
+    }
+   ]
+  },
+  {
+   "@id": "#run-cases",
+   "@type": "CreateAction",
+   "name": "Write the planted bugs up in the failure-case template",
+   "instrument": {
+    "@id": "make_record_and_cases.py"
+   },
+   "object": [
+    {
+     "@id": "results.json"
+    }
+   ],
+   "result": [
+    {
+     "@id": "cases/pilot_cases.csv"
+    },
+    {
+     "@id": "cases/data_dictionary.csv"
+    },
+    {
+     "@id": "cases/summary.json"
+    }
+   ],
+   "additionalProperty": [
+    {
+     "@id": "#ai-assistance"
+    }
+   ]
+  },
+  {
+   "@id": "codes.py",
+   "@type": [
+    "File",
+    "SoftwareSourceCode"
+   ],
+   "name": "codes.py",
+   "description": "Three small simulation codes with switchable planted bugs",
+   "sha256": "531ffcc70e65b50f323e39ee131bdb493b86bef93f0e15a8c6adb0e8efdd3d3c",
+   "encodingFormat": "text/x-python"
+  },
+  {
+   "@id": "run_pilot.py",
+   "@type": [
+    "File",
+    "SoftwareSourceCode"
+   ],
+   "name": "run_pilot.py",
+   "description": "Generic and physics test suites and the comparison",
+   "sha256": "95b29ddc6c07be0314134392598e47fed78f23a25ff2f0f4e9b950f221e6c8e0",
+   "encodingFormat": "text/x-python"
+  },
+  {
+   "@id": "assumption_demo.py",
+   "@type": [
+    "File",
+    "SoftwareSourceCode"
+   ],
+   "name": "assumption_demo.py",
+   "description": "Assumption check on the diffusion coefficient",
+   "sha256": "6972ac5cf5f9b5e4d318e078b3322f7667caffa95012094acebe05f69af4c4af",
+   "encodingFormat": "text/x-python"
+  },
+  {
+   "@id": "results.json",
+   "@type": "File",
+   "name": "results.json",
+   "description": "Per-bug results for both suites",
+   "sha256": "8fb910360cc516f3f5897bef81484d0e5a6e1947d84dbd7902b2cbd5d4dff8b7",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@id": "assumption_demo.json",
+   "@type": "File",
+   "name": "assumption_demo.json",
+   "description": "Sweep results and verdict",
+   "sha256": "ddd8e8311b83f09c9e15a37ccab54603291c6ac80b030e7c5a6ff9c76cf823d3",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@id": "cases/pilot_cases.csv",
+   "@type": "File",
+   "name": "pilot_cases.csv",
+   "description": "The 24 planted bugs in the failure-case template (demonstration, not real cases)",
+   "sha256": "4ac8bb616dd9c12a7a8eddbe0046825ae2e9f533e678cd02c5ad532f59b33baf",
+   "encodingFormat": "text/csv"
+  },
+  {
+   "@id": "cases/data_dictionary.csv",
+   "@type": "File",
+   "name": "data_dictionary.csv",
+   "description": "Meaning of each column of the case dataset",
+   "sha256": "a5f78432fc80b72c244e6a2dfd8dc8488bb3eb2e25927ba13980ebee83e137d1",
+   "encodingFormat": "text/csv"
+  },
+  {
+   "@id": "cases/summary.json",
+   "@type": "File",
+   "name": "summary.json",
+   "description": "Counts by failure type",
+   "sha256": "f73c83b596c4bbb34ed28f21953c635df29cbbfbfdf8d84ec1c81a52e3d8d599",
+   "encodingFormat": "application/json"
+  },
+  {
+   "@id": "make_record_and_cases.py",
+   "@type": [
+    "File",
+    "SoftwareSourceCode"
+   ],
+   "name": "make_record_and_cases.py",
+   "description": "Writes this record and the case dataset"
+  }
+ ]
+}

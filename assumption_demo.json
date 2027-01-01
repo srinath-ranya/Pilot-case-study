@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "D": 1e-16,
+   "capacity_mAh_g": 41.9,
+   "fraction": 0.247,
+   "conclusion_holds": false
+  },
+  {
+   "D": 1e-15,
+   "capacity_mAh_g": 110.1,
+   "fraction": 0.648,
+   "conclusion_holds": false
+  },
+  {
+   "D": 1e-14,
+   "capacity_mAh_g": 163.2,
+   "fraction": 0.961,
+   "conclusion_holds": true
+  },
+  {
+   "D": 1e-13,
+   "capacity_mAh_g": 169.2,
+   "fraction": 0.996,
+   "conclusion_holds": true
+  }
+ ],
+ "verdict": "cannot tell: conclusion depends on the assumed D"
+}

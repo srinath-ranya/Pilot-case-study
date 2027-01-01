@@ -1,0 +1,27 @@
+{
+ "wrong physics": {
+  "n": 10,
+  "generic": 3,
+  "physics": 10
+ },
+ "units": {
+  "n": 3,
+  "generic": 1,
+  "physics": 3
+ },
+ "numerical": {
+  "n": 5,
+  "generic": 0,
+  "physics": 4
+ },
+ "data handling": {
+  "n": 5,
+  "generic": 2,
+  "physics": 5
+ },
+ "silent library default": {
+  "n": 1,
+  "generic": 1,
+  "physics": 1
+ }
+}

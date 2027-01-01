@@ -1,0 +1,406 @@
+{
+ "correct": {
+  "heat": {
+   "generic": {
+    "runs, finite output": true,
+    "output shape matches grid": true,
+    "values within 0 and 1": true,
+    "peak lower than at start": true,
+    "ends held at zero": true,
+    "deterministic": true,
+    "snapshot matches recorded output": true
+   },
+   "physics": {
+    "exact solution (sine mode decay)": true,
+    "second-order convergence": true,
+    "mirror symmetry for symmetric start": true,
+    "maximum principle": true,
+    "metamorphic: double alpha, half time": true
+   },
+   "errors": [
+    null,
+    null
+   ]
+  },
+  "chain": {
+   "generic": {
+    "runs, finite output": true,
+    "ground-state energy negative": true,
+    "densities between 0 and 1": true,
+    "deterministic": true,
+    "snapshot matches recorded output": true
+   },
+   "physics": {
+    "exact ring energy (closed shell)": true,
+    "particle number conserved": true,
+    "translation symmetry: uniform density": true,
+    "metamorphic: double hopping doubles energy": true,
+    "exact two-site answer (-t)": true,
+    "particle-hole relation E(N)=E(L-N) on bipartite ring": true
+   },
+   "errors": [
+    null,
+    null
+   ]
+  },
+  "particle": {
+   "generic": {
+    "runs, finite output": true,
+    "capacity positive": true,
+    "capacity below 1000 mAh/g": true,
+    "concentrations not negative": true,
+    "deterministic": true,
+    "snapshot matches recorded output": true
+   },
+   "physics": {
+    "lithium conserved: moles removed x F = charge": true,
+    "capacity not above theoretical": true,
+    "published value: LFP theoretical capacity 170 mAh/g within 1%": true,
+    "low-rate limit: capacity within 1% of theoretical": true,
+    "capacity falls as current rises": true,
+    "profile rises towards the centre during delithiation": true,
+    "grid convergence: 15 vs 30 shells within 1%": true
+   },
+   "errors": [
+    null,
+    null
+   ]
+  }
+ },
+ "bugs": [
+  {
+   "code": "heat",
+   "bug": "A1_sign_flip",
+   "description": "Sign of the diffusion term flipped",
+   "generic_failed": [
+    "values within 0 and 1",
+    "peak lower than at start"
+   ],
+   "physics_failed": [
+    "exact solution (sine mode decay)",
+    "second-order convergence",
+    "mirror symmetry for symmetric start",
+    "maximum principle"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A2_missing_square",
+   "description": "Grid spacing not squared in the second derivative",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact solution (sine mode decay)",
+    "second-order convergence"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A3_wrong_boundary",
+   "description": "Zero-flux boundary used where fixed temperature was specified",
+   "generic_failed": [
+    "ends held at zero"
+   ],
+   "physics_failed": [
+    "exact solution (sine mode decay)",
+    "second-order convergence"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A4_grid_spacing",
+   "description": "Grid spacing computed as L/n instead of L/(n-1)",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact solution (sine mode decay)",
+    "second-order convergence"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A5_one_step_short",
+   "description": "Time loop stops one step early",
+   "generic_failed": [],
+   "physics_failed": [],
+   "generic_caught": false,
+   "physics_caught": false,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A6_one_sided_stencil",
+   "description": "One-sided difference used for the second derivative",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact solution (sine mode decay)",
+    "second-order convergence"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A7_inverse_diffusivity",
+   "description": "Diffusivity entered as its inverse",
+   "generic_failed": [],
+   "physics_failed": [
+    "metamorphic: double alpha, half time"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "heat",
+   "bug": "A8_in_place_update",
+   "description": "Array updated in place, mixing old and new values",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact solution (sine mode decay)",
+    "second-order convergence",
+    "mirror symmetry for symmetric start"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.1
+  },
+  {
+   "code": "chain",
+   "bug": "B1_open_instead_of_periodic",
+   "description": "Open ends used where a ring (periodic) was specified",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact ring energy (closed shell)",
+    "translation symmetry: uniform density"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B2_missing_conjugate",
+   "description": "Only half the hopping matrix filled in",
+   "generic_failed": [
+    "ground-state energy negative"
+   ],
+   "physics_failed": [
+    "exact ring energy (closed shell)",
+    "translation symmetry: uniform density",
+    "exact two-site answer (-t)"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B3_missing_wrap",
+   "description": "Bond closing the ring left out",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact ring energy (closed shell)",
+    "translation symmetry: uniform density"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B4_one_extra_state",
+   "description": "One state too many filled",
+   "generic_failed": [],
+   "physics_failed": [
+    "particle number conserved",
+    "translation symmetry: uniform density",
+    "exact two-site answer (-t)",
+    "particle-hole relation E(N)=E(L-N) on bipartite ring"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B5_double_counted_hop",
+   "description": "Hopping counted twice",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact ring energy (closed shell)",
+    "exact two-site answer (-t)"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B6_highest_states",
+   "description": "Highest-energy states filled instead of lowest",
+   "generic_failed": [
+    "ground-state energy negative"
+   ],
+   "physics_failed": [
+    "exact ring energy (closed shell)",
+    "exact two-site answer (-t)"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B7_amplitude_not_square",
+   "description": "Density summed from amplitudes, not their squares",
+   "generic_failed": [
+    "densities between 0 and 1"
+   ],
+   "physics_failed": [
+    "particle number conserved",
+    "translation symmetry: uniform density"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "chain",
+   "bug": "B8_missing_bond",
+   "description": "Last bond of the chain left out",
+   "generic_failed": [],
+   "physics_failed": [
+    "exact ring energy (closed shell)",
+    "translation symmetry: uniform density",
+    "exact two-site answer (-t)"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "particle",
+   "bug": "C1_midpoint_volume",
+   "description": "Shell volumes approximated at the midpoint radius",
+   "generic_failed": [],
+   "physics_failed": [
+    "lithium conserved: moles removed x F = charge"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 2.6
+  },
+  {
+   "code": "particle",
+   "bug": "C2_missing_4pi",
+   "description": "Surface area missing its factor of 4 pi in the current",
+   "generic_failed": [],
+   "physics_failed": [
+    "lithium conserved: moles removed x F = charge",
+    "published value: LFP theoretical capacity 170 mAh/g within 1%",
+    "low-rate limit: capacity within 1% of theoretical"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.1
+  },
+  {
+   "code": "particle",
+   "bug": "C3_flux_sign",
+   "description": "Surface flux sign reversed (lithium added, not removed)",
+   "generic_failed": [],
+   "physics_failed": [
+    "lithium conserved: moles removed x F = charge",
+    "profile rises towards the centre during delithiation"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 2.0
+  },
+  {
+   "code": "particle",
+   "bug": "C4_time_in_hours",
+   "description": "Charge accumulated with time in hours, not seconds",
+   "generic_failed": [],
+   "physics_failed": [
+    "lithium conserved: moles removed x F = charge",
+    "published value: LFP theoretical capacity 170 mAh/g within 1%",
+    "low-rate limit: capacity within 1% of theoretical"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 2.0
+  },
+  {
+   "code": "particle",
+   "bug": "C5_wrong_face_area",
+   "description": "Face areas scale with r instead of r squared",
+   "generic_failed": [],
+   "physics_failed": [
+    "published value: LFP theoretical capacity 170 mAh/g within 1%",
+    "low-rate limit: capacity within 1% of theoretical",
+    "capacity falls as current rises",
+    "profile rises towards the centre during delithiation",
+    "grid convergence: 15 vs 30 shells within 1%"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 0.0
+  },
+  {
+   "code": "particle",
+   "bug": "C6_stop_on_centre",
+   "description": "Stop condition tests the centre, not the surface",
+   "generic_failed": [
+    "concentrations not negative"
+   ],
+   "physics_failed": [
+    "capacity not above theoretical",
+    "capacity falls as current rises"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 1.8
+  },
+  {
+   "code": "particle",
+   "bug": "C7_extra_step",
+   "description": "One extra time step of charge counted after stopping",
+   "generic_failed": [],
+   "physics_failed": [
+    "lithium conserved: moles removed x F = charge"
+   ],
+   "generic_caught": false,
+   "physics_caught": true,
+   "seconds": 1.9
+  },
+  {
+   "code": "particle",
+   "bug": "C8_molar_mass_units",
+   "description": "Molar mass used in kg/mol where g/mol was expected",
+   "generic_failed": [
+    "capacity below 1000 mAh/g"
+   ],
+   "physics_failed": [
+    "capacity not above theoretical",
+    "published value: LFP theoretical capacity 170 mAh/g within 1%",
+    "low-rate limit: capacity within 1% of theoretical"
+   ],
+   "generic_caught": true,
+   "physics_caught": true,
+   "seconds": 2.1
+  }
+ ]
+}

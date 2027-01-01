@@ -1,0 +1,15 @@
+column,meaning
+case_id,Identifier
+field,Research area
+code,"Type of code, language and main libraries"
+what_was_asked,"The task, in the requester's words"
+what_went_wrong,The mistake in the code
+symptom,What the output looked like
+caught_by_generic_tests,Whether generic tests of the kind AI assistants usually write caught it
+caught_by_physics_checks,Whether checks written from the physics caught it
+earliest_check,"The first check that caught it, in the order the checks run"
+failure_type,"Coded type: wrong physics, numerical, units, silent input default, no comparison with measurement, tests share the mistake, data handling, silent library default, version drift"
+cost,"Time, computing or results lost"
+verification_level,"Reproduced, partly reproduced or as reported"
+consent_level,"Named, anonymous or private"
+source,Where the case came from
